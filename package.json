@@ -1,7 +1,7 @@
 {
   "name": "astro-template",
   "type": "module",
-  "version": "7.3.5",
+  "version": "7.4.14",
   "keywords": [
     "astro"
   ],
@@ -15,32 +15,32 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@astrojs/check": "0.9.10",
-    "@astrojs/sitemap": "3.7.4",
-    "@playform/compress": "0.2.5",
-    "astro": "7.3.5",
+    "@astrojs/check": "0.9.12",
+    "@astrojs/sitemap": "3.7.7",
+    "@playform/compress": "0.2.6",
+    "astro": "7.4.14",
     "astro-capo": "0.0.1",
     "astro-relative-links": "0.4.2",
     "astro-typograf": "4.0.0",
-    "autoprefixer": "10.6.1",
+    "autoprefixer": "10.7.1",
     "cssnano": "9.0.5",
     "cssnano-preset-advanced": "9.0.5",
     "postcss-combine-duplicated-selectors": "10.0.3",
     "postcss-combine-media-query": "2.1.0",
-    "postcss-import": "17.0.0",
+    "postcss-import": "17.0.1",
     "postcss-media-minmax": "5.0.0",
-    "postcss-nested": "8.0.1",
+    "postcss-nested": "9.0.1",
     "postcss-sort-media-queries": "6.7.1",
     "postcss-utopia": "1.1.0",
-    "sharp": "0.35.4",
+    "sharp": "0.35.6",
     "typescript": "6.0.3"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
+    "@biomejs/biome": "2.6.10",
     "@eslint/js": "10.0.1",
-    "@typescript-eslint/parser": "8.70.1",
-    "eslint": "10.11.0",
-    "eslint-plugin-astro": "3.2.1"
+    "@typescript-eslint/parser": "8.74.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-astro": "3.2.3"
   },
   "engines": {
     "node": "^22.22.3 || ^24.16.0 || >=26.3.0"
