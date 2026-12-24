@@ -46,11 +46,6 @@ export default defineConfig({
     }),
     relativeLinks(),
     compress({
-      CSS: {
-        csso: {
-          forceMediaMerge: true, // don't work because styles are inlined
-        },
-      },
       HTML: {
         "html-minifier-terser": {
           collapseBooleanAttributes: true,
