@@ -108,13 +108,13 @@ button,
 }
 
 textarea:not([rows]) {
-  min-height: 10em;
+  min-height: 160px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   :has(:target) {
     scroll-behavior: smooth;
-    scroll-padding-top: 2rem;
+    scroll-padding-top: 32px;
   }
 }
 

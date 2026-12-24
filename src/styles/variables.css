@@ -1,0 +1,5 @@
+:root {
+  --color-scheme: light;
+  --page-width: 1160px;
+  --page-gutter: utopia-clamp(20, 64, 375, 1440);
+}
