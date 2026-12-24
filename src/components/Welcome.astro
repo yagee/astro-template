@@ -62,12 +62,44 @@ import transparentBadge from "./transparent-badge.png";
 
 <style>
   h1 {
-    font-size: var(--step-5);
+    /* font-size: var(--step-5); */
+    font-size: utopia-clamp(32, 64, 375, 1024);
+
+    @media (width >= 1024px) {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: utopia-clamp(48, 64, 1024, 1920);
+    }
+  }
+
+  p {
+    font-size: utopia-clamp(16, 32, 375, 1024);
+
+    @media (width >= 1024px) {
+      max-width: 640px;
+      margin: 0 auto;
+      font-size: utopia-clamp(18, 20, 1024, 1920);
+    }
   }
 
   .pics {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 1rem;
+    align-items: center;
+    margin-top: utopia-clamp(16, 32, 375, 1024);
+
+    @media (width >= 1024px) {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    }
+
+    img {
+      width: utopia-clamp(100, 200, 375, 1024);
+
+      @media (width >= 1024px) {
+        width: utopia-clamp(200, 400, 1024, 1920);
+      }
+    }
   }
 </style>
