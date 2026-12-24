@@ -8,6 +8,7 @@
   "author": "Roman Ryzhikov",
   "scripts": {
     "astro": "astro",
+    "init": "bun scripts/init.ts",
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",

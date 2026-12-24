@@ -4,6 +4,20 @@
 
 This is an Astro template project that provides a starting point for building websites using the Astro framework. The template includes various configurations and tools to help developers get started quickly.
 
+## Start a new site
+
+In a fresh copy, run the following commands before creating a local `.env`:
+
+```sh
+bun install
+bun run init
+bun run dev
+```
+
+Skip `init` to explore the original demo. The one-time setup asks for project details and whether to keep the demo and GitHub Pages. Both are off by default. It backs up affected files in the system temp directory, updates package metadata and the lockfile, writes `.env` and `src/config/site.ts`, replaces README and adjusts AGENTS.md. It removes its own command and script. Without the demo it replaces the homepage and removes `src/components/Demo/`. Without Pages it removes the deployment workflow.
+
+Set the public origin in the build environment before deployment. The local `.env` is ignored by Git. GitHub Pages supplies its own origin and base path.
+
 ## Main Function Points
 
 - Provides a pre-configured Astro project with common settings and dependencies
