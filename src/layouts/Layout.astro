@@ -7,15 +7,16 @@ import "../styles/global.css";
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
 }
 
-const { title = "Title", description = "Description" } = Astro.props;
+const { title = "Title", description = "Description", image } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="ru">
   <Head>
-    <Meta meta={{ title, description }} />
+    <Meta meta={{ title, description, image }} />
   </Head>
   <body>
     <slot />

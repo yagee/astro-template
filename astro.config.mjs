@@ -3,6 +3,13 @@ import compress from "@playform/compress";
 import { defineConfig, svgoOptimizer } from "astro/config";
 import relativeLinks from "astro-relative-links";
 import typograf from "astro-typograf";
+import { loadEnv } from "vite";
+
+const { SITE_URL, BASE_PATH } = loadEnv(
+  process.env.NODE_ENV ?? "production",
+  process.cwd(),
+  "",
+);
 
 const terserOptions = {
   compress: false,
@@ -14,7 +21,8 @@ const terserOptions = {
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://yagee-astro-template.netlify.app/",
+  site: SITE_URL || "https://yagee-astro-template.netlify.app/",
+  base: BASE_PATH || "/",
   compressHTML: true,
   devToolbar: {
     enabled: false,

@@ -1,21 +1,26 @@
 ---
+import { withBase } from "../../lib/urls";
 import Favicon from "./Favicon.astro";
 
 interface Props {
   meta: {
     title: string;
     description: string;
+    image?: string;
   };
 }
 
 const { meta } = Astro.props;
+const image = meta.image
+  ? new URL(withBase(meta.image), Astro.site ?? Astro.url).href
+  : undefined;
 
-const href = Astro.url.href;
+const href = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 ---
 
 <meta charset="UTF-8">
 <meta content="width=device-width,initial-scale=1" name="viewport">
-<base href={href}>
+<base href={Astro.url.pathname}>
 
 <title>{meta.title}</title>
 
@@ -23,7 +28,7 @@ const href = Astro.url.href;
 
 <Favicon />
 
-<link href="/sitemap-index.xml" rel="sitemap">
+{Astro.site && <link href={withBase("sitemap-index.xml")} rel="sitemap">}
 
 <meta
   content="#FFFFFF"
@@ -39,15 +44,15 @@ const href = Astro.url.href;
 <meta content={href} property="og:url">
 <meta content={meta.title} property="og:title">
 <meta content={meta.description} property="og:description">
-<meta content={`${href}social.png`} property="og:image">
+{image && <meta content={image} property="og:image">}
 <meta property="og:site_name" content="Astro шаблон от @yagee">
 <meta property="og:locale" content="ru_RU">
 
 {/* Twitter */}
-<meta content="summary_large_image" property="twitter:card">
-<meta content={href} property="twitter:url">
-<meta content={meta.title} property="twitter:title">
-<meta content={meta.description} property="twitter:description">
-<meta content={`${href}social.png`} property="twitter:image">
+<meta content={image ? "summary_large_image" : "summary"} name="twitter:card">
+<meta content={href} name="twitter:url">
+<meta content={meta.title} name="twitter:title">
+<meta content={meta.description} name="twitter:description">
+{image && <meta content={image} name="twitter:image">}
 
-<link rel="author" type="text/plain" href="/humans.txt">
+<link rel="author" type="text/plain" href={withBase("humans.txt")}>

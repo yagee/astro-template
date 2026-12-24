@@ -30,6 +30,45 @@ This is an Astro template project that provides a starting point for building we
 | `bun run format`     | Formats code and sorts imports/CSS with Biome |
 | `bun run lint`       | Lints with ESLint                             |
 
+## Site URL and page metadata
+
+Set `SITE_URL` in the build environment or copy `.env.example` to `.env` and change the address. It is used for canonical URLs, Open Graph, the sitemap and `robots.txt`. The demo URL remains the default when `SITE_URL` is not set.
+
+The Astro config reads these values with Vite's `loadEnv()`. It loads `.env`, `.env.local` and files for `NODE_ENV` (`production` during a normal build, `development` during dev). Variables already set in the process environment take precedence.
+
+Use `BASE_PATH` when publishing under a subdirectory, such as `/astro-template/`. It defaults to `/`. Generate local resource links with `withBase()` from `src/lib/urls.ts`; absolute external URLs and paths that already include the base are preserved.
+
+Pass an optional social image through `Layout`:
+
+```astro
+<Layout
+  title="Page title"
+  description="Page description"
+  image="/images/share.jpg"
+>
+  <!-- Page content -->
+</Layout>
+```
+
+Provide the image file at the specified path. When `image` is omitted, no social image tags are generated and the Twitter card uses `summary`. Canonical and Open Graph page URLs omit query parameters.
+
+## GitHub Pages demo
+
+Live demo: [yagee.github.io/astro-template](https://yagee.github.io/astro-template/).
+
+The demo is deployed from `main` by `.github/workflows/deploy.yml`. It can also be deployed manually using the workflow's **Run workflow** button. In repository **Settings → Pages**, select **GitHub Actions** as the publishing source.
+
+The workflow uses Node 26.15.1 and Bun 1.3.12, runs lint and the checked production build, then publishes `dist/`. The public origin and base path come from GitHub Pages configuration, so the repository name is not hardcoded in the Astro config. Local development continues to use `/`.
+
+To check the project-site configuration locally:
+
+```sh
+SITE_URL=https://yagee.github.io BASE_PATH=/astro-template/ bun run build
+SITE_URL=https://yagee.github.io BASE_PATH=/astro-template/ bun run preview
+```
+
+Open the preview at `http://localhost:4321/astro-template/`. Rebuild without these overrides to return to the default deployment configuration.
+
 ## Fluid sizes with Utopia
 
 This template uses the `postcss-utopia` plugin with a custom alias for its `utopia.clamp()` function. In CSS and Astro styles, write `utopia-clamp(minSize, maxSize, minViewport, maxViewport)` with a hyphen instead of a dot and unitless pixel arguments:

@@ -1,4 +1,6 @@
-<link href="/favicon.ico" rel="icon" sizes="32x32">
-<link href="/favicon.svg" rel="icon" type="image/svg+xml">
-<link href="/apple-touch-icon.png" rel="apple-touch-icon">
-<link href="/manifest.webmanifest" rel="manifest">
+---
+import { withBase } from "../../lib/urls";
+---
+
+<link href={withBase("favicon.svg")} rel="icon" type="image/svg+xml">
+<link href={withBase("manifest.webmanifest")} rel="manifest">
