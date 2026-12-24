@@ -32,7 +32,7 @@ This is an Astro template project that provides a starting point for building we
 
 ## Site URL and page metadata
 
-Set `SITE_URL` in the build environment or copy `.env.example` to `.env` and change the address. It is used for canonical URLs, Open Graph, the sitemap and `robots.txt`. The demo URL remains the default when `SITE_URL` is not set.
+Set `SITE_URL` in the build environment or copy `.env.example` to `.env` and change the address. It is used for canonical URLs, Open Graph, the sitemap and `robots.txt`. The default is `http://localhost:4321`. Set the site name, description, language, Open Graph locale and author in `src/config/site.ts`. Layout uses these defaults unless a page overrides them.
 
 The Astro config reads these values with Vite's `loadEnv()`. It loads `.env`, `.env.local` and files for `NODE_ENV` (`production` during a normal build, `development` during dev). Variables already set in the process environment take precedence.
 

@@ -21,7 +21,7 @@ const terserOptions = {
 
 // https://astro.build/config
 export default defineConfig({
-  site: SITE_URL || "https://yagee-astro-template.netlify.app/",
+  site: SITE_URL || "http://localhost:4321",
   base: BASE_PATH || "/",
   compressHTML: true,
   devToolbar: {

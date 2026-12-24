@@ -1,25 +1,18 @@
 import type { APIRoute } from "astro";
-
-const now = new Date();
-
-const robotsTxt = `
-/* TEAM */
-  Front-end: Roman Ryzhikov
-  Email: astro@yagee.ru
-  Twitter: napilsya
-  Location: Kaliningrad, Russia
-
-/* SITE */
-  Last update: ${now.toLocaleDateString("ru-RU")}
-  Standards: HTML5, CSS3, ES2021
-  Components: Astro, Postcss, Utopia
-  Software: Windows, WSL, Ubuntu, Figma, VS Code, Bun, Biome, ESLint
-`.trim();
+import { site } from "../config/site";
 
 export const GET: APIRoute = () => {
-  return new Response(robotsTxt, {
-    headers: {
-      "Content-Type": "text/plain; charset=utf-8",
-    },
+  const text = [
+    site.author && `/* TEAM */\n  Front-end: ${site.author}\n`,
+    "/* SITE */",
+    `  Name: ${site.name}`,
+    `  Language: ${site.lang}`,
+    "  Components: Astro, PostCSS, Utopia",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  return new Response(text, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
   });
 };

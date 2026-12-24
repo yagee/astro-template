@@ -2,6 +2,7 @@
 import Meta from "@components/Meta/Meta.astro";
 import { Head } from "astro-capo";
 
+import { site } from "../config/site";
 import "../styles/global.css";
 
 interface Props {
@@ -10,11 +11,15 @@ interface Props {
   image?: string;
 }
 
-const { title = "Title", description = "Description", image } = Astro.props;
+const {
+  title = site.name,
+  description = site.description,
+  image,
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="ru">
+<html lang={site.lang}>
   <Head>
     <Meta meta={{ title, description, image }} />
   </Head>

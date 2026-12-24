@@ -1,4 +1,5 @@
 ---
+import { site } from "../../config/site";
 import { withBase } from "../../lib/urls";
 import Favicon from "./Favicon.astro";
 
@@ -37,22 +38,26 @@ const href = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 >
 <meta content="#000000" name="theme-color" media="(prefers-color-scheme: dark)">
 
-<meta content={meta.description} name="description">
+{meta.description && <meta content={meta.description} name="description">}
 
 {/* Open Graph / Facebook */}
 <meta content="website" property="og:type">
 <meta content={href} property="og:url">
 <meta content={meta.title} property="og:title">
-<meta content={meta.description} property="og:description">
+{meta.description && (
+  <meta content={meta.description} property="og:description">
+)}
 {image && <meta content={image} property="og:image">}
-<meta property="og:site_name" content="Astro шаблон от @yagee">
-<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content={site.name}>
+<meta property="og:locale" content={site.locale}>
 
 {/* Twitter */}
 <meta content={image ? "summary_large_image" : "summary"} name="twitter:card">
 <meta content={href} name="twitter:url">
 <meta content={meta.title} name="twitter:title">
-<meta content={meta.description} name="twitter:description">
+{meta.description && (
+  <meta content={meta.description} name="twitter:description">
+)}
 {image && <meta content={image} name="twitter:image">}
 
 <link rel="author" type="text/plain" href={withBase("humans.txt")}>
