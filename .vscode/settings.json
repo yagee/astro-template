@@ -1,10 +1,12 @@
 {
+  "[typescript]": {
+    "editor.defaultFormatter": "biomejs.biome"
+  },
   "search.exclude": {
     "**/node_modules": true,
     "**/dist": true,
     "**/bun.lock": true
   },
-  "workbench.colorTheme": "Houston",
   "editor.defaultFormatter": "biomejs.biome",
   "[astro]": {
     "editor.defaultFormatter": "biomejs.biome",
